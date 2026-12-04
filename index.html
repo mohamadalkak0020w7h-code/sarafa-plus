@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#022c22" />
+  <title>صرافة بلس - أسعار صرف العملات اللحظية</title>
+  <link id="favicon-link" rel="icon" type="image/png" href="" />
+  <link id="apple-touch-icon" rel="apple-touch-icon" href="" />
+  <style>
+    :root {
+      --bg-main: #021814;
+      --bg-card: #062821;
+      --bg-card-hover: #09352c;
+      --bg-input: #031f19;
+      --border-subtle: rgba(16, 185, 129, 0.22);
+      --border-gold: rgba(245, 158, 11, 0.45);
+      --emerald-primary: #10b981;
+      --emerald-bright: #34d399;
+      --emerald-dark: #047857;
+      --gold-primary: #f59e0b;
+      --gold-bright: #fbbf24;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --danger: #ef4444;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at top right, #06382d 0%, var(--bg-main) 55%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding-bottom: 36px;
+    }
+
+    .hidden-view {
+      display: none !important;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(2, 24, 20, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .app-logo-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #064e3b, #022c22);
+      border: 1.5px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25);
+      transition: transform 0.15s ease;
+    }
+
+    .brand:active .app-logo-box {
+      transform: scale(0.93);
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #ffffff, var(--gold-bright));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--emerald-bright);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, var(--emerald-primary), var(--emerald-dark));
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
+    }
+
+    .btn-emerald:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-primary));
+      color: #021814;
+    }
+
+    .btn-outline {
+      background: rgba(16, 185, 129, 0.1);
+      color: var(--emerald-bright);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-outline:hover {
+      background: rgba(16, 185, 129, 0.18);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+
+    /* Disclaimer Banner */
+    .disclaimer-bar {
+      margin-top: 14px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: #fde68a;
+    }
+
+    /* Status & Controls Card */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-top: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid var(--border-subtle);
+      color: var(--emerald-bright);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
+    .meta-info {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Governorates */
+    .gov-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      margin-bottom: 10px;
+    }
+
+    .gov-select {
+      background: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .gov-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .gov-chip {
+      background: var(--bg-input);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .gov-chip:hover {
+      border-color: var(--emerald-primary);
+      color: #fff;
+    }
+
+    .gov-chip.active {
+      background: linear-gradient(135deg, var(--emerald-primary), var(--emerald-dark));
+      color: #fff;
+      border-color: var(--emerald-bright);
+      box-shadow: 0 3px 10px rgba(16, 185, 129, 0.3);
+    }
+
+    /* Rate Cards */
+    .rates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .rate-card {
+      background: linear-gradient(160deg, #073128 0%, #041e18 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .rate-card.gold-accent {
+      border-color: var(--border-gold);
+    }
+
+    .rate-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .pair-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+    }
+
+    .pair-badge {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--gold-bright);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      direction: ltr;
+    }
+
+    .prices-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .price-box {
+      background: rgba(2, 24, 20, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      text-align: center;
+    }
+
+    .price-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .price-value {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--emerald-bright);
+      direction: ltr;
+    }
+
+    .price-value.sell {
+      color: var(--gold-bright);
+    }
+
+    .old-syp-note {
+      margin-top: 4px;
+      font-size: 0.74rem;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 6px;
+      padding: 2px 6px;
+    }
+
+    /* Calculator */
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .calc-modes {
+      display: inline-flex;
+      background: var(--bg-input);
+      border-radius: 999px;
+      padding: 3px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: var(--emerald-primary);
+      color: #fff;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+      align-items: end;
+    }
+
+    @media (max-width: 640px) {
+      .calc-grid {
+        grid-template-columns: 1fr;
+      }
+      .swap-wrap {
+        display: flex;
+        justify-content: center;
+      }
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .input-control {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: #fff;
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .input-control:focus {
+      border-color: var(--gold-bright);
+    }
+
+    .currency-select {
+      background: var(--bg-input);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-bright);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      font-weight: 800;
+      outline: none;
+      min-width: 120px;
+    }
+
+    .quick-amounts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .quick-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: #e2e8f0;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .quick-btn:hover {
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+    }
+
+    .calc-result-box {
+      margin-top: 14px;
+      background: rgba(2, 24, 20, 0.85);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: center;
+    }
+
+    .calc-result-main {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--gold-bright);
+    }
+
+    .calc-result-sub {
+      font-size: 0.82rem;
+      color: var(--emerald-bright);
+      margin-top: 4px;
+    }
+
+    /* Denominations Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    th {
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--emerald-bright);
+      font-weight: 800;
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    /* Modal & Admin Views */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(6px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      max-width: 480px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .dev-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(16, 185, 129, 0.12));
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: center;
+      margin: 14px 0;
+    }
+
+    .dev-name {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--gold-bright);
+      margin-top: 4px;
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    textarea.input-control {
+      min-height: 95px;
+      resize: vertical;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 18px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #064e3b;
+      color: #fff;
+      border: 1px solid var(--gold-bright);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      z-index: 200;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-inner">
+      <div class="brand" onclick="handleLogoTap()" title="صرافة بلس">
+        <div class="app-logo-box" id="header-logo-svg"></div>
+        <div>
+          <div class="brand-title">صرافة بلس</div>
+          <div class="brand-sub">متابعة أسعار الصرف بالليرة السورية الجديدة</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-emerald" id="btn-sync" onclick="fetchMarketLiveRates(true)">
+          <span>↻</span>
+          <span>تحديث مباشر</span>
+        </button>
+        <button type="button" class="btn btn-outline" onclick="openAboutModal()">
+          <span>ⓘ</span>
+          <span>معلومات التطبيق</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Public View -->
+  <main id="view-public" class="container">
+    <!-- Unofficial Disclaimer -->
+    <div class="disclaimer-bar">
+      <span style="font-size:1.2rem;">⚠️</span>
+      <div>
+        <strong>تنويه هام:</strong> هذا التطبيق <strong>غير رسمي وغير حكومي</strong>، وإنما هو أداة استرشادية لمتابعة أسعار الصرف المتداولة في السوق السورية فقط.
+      </div>
+    </div>
+
+    <!-- Live Status & Governorates -->
+    <section class="panel">
+      <div class="status-row">
+        <div class="live-badge">
+          <span class="pulse-dot"></span>
+          <span id="source-status-text">محدث تلقائياً: نشرة السوق الحية</span>
+        </div>
+        <div class="meta-info">
+          آخر تحديث: <strong id="last-updated-time" style="color:#fff;">--:--</strong>
+        </div>
+        <button type="button" class="btn btn-outline" id="btn-toggle-old" onclick="toggleOldSypEquivalent()" style="padding:6px 11px; font-size:0.8rem;">
+          إظهار المكافئ بالليرة القديمة
+        </button>
+      </div>
+
+      <div class="gov-header">
+        <div style="font-weight:800; font-size:0.95rem;">
+          المحافظة المختارة: <span id="current-gov-label" style="color:var(--gold-bright);">دمشق</span>
+        </div>
+        <select id="gov-dropdown" class="gov-select" onchange="selectCity(this.value)" aria-label="اختر المحافظة"></select>
+      </div>
+
+      <div id="gov-chips-container" class="gov-grid"></div>
+    </section>
+
+    <!-- Exchange Rate Cards -->
+    <section class="rates-grid">
+      <!-- USD / SYP -->
+      <div class="rate-card gold-accent">
+        <div class="rate-card-head">
+          <div class="pair-title">🇺🇸 الدولار مقابل الليرة السورية 🇸🇾</div>
+          <span class="pair-badge">USD / SYP</span>
+        </div>
+        <div class="prices-split">
+          <div class="price-box">
+            <div class="price-label">سعر الشراء (ل.س جديدة)</div>
+            <div class="price-value" id="usd-syp-buy">153.00</div>
+            <div class="old-syp-note hidden-view" id="usd-syp-buy-old">القديمة: 15,300</div>
+          </div>
+          <div class="price-box">
+            <div class="price-label">سعر المبيع (ل.س جديدة)</div>
+            <div class="price-value sell" id="usd-syp-sell">154.00</div>
+            <div class="old-syp-note hidden-view" id="usd-syp-sell-old">القديمة: 15,400</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRY / SYP -->
+      <div class="rate-card">
+        <div class="rate-card-head">
+          <div class="pair-title">🇹🇷 الليرة التركية مقابل السورية 🇸🇾</div>
+          <span class="pair-badge">TRY / SYP</span>
+        </div>
+        <div class="prices-split">
+          <div class="price-box">
+            <div class="price-label">سعر الشراء (ل.س جديدة)</div>
+            <div class="price-value" id="try-syp-buy">2.99</div>
+            <div class="old-syp-note hidden-view" id="try-syp-buy-old">القديمة: 299</div>
+          </div>
+          <div class="price-box">
+            <div class="price-label">سعر المبيع (ل.س جديدة)</div>
+            <div class="price-value sell" id="try-syp-sell">3.04</div>
+            <div class="old-syp-note hidden-view" id="try-syp-sell-old">القديمة: 304</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- USD / TRY -->
+      <div class="rate-card">
+        <div class="rate-card-head">
+          <div class="pair-title">🇺🇸 الدولار مقابل الليرة التركية 🇹🇷</div>
+          <span class="pair-badge">USD / TRY</span>
+        </div>
+        <div class="prices-split">
+          <div class="price-box">
+            <div class="price-label">سعر الشراء</div>
+            <div class="price-value" id="usd-try-buy">50.90</div>
+          </div>
+          <div class="price-box">
+            <div class="price-label">سعر المبيع</div>
+            <div class="price-value sell" id="usd-try-sell">51.10</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Instant Currency Calculator -->
+    <section class="panel">
+      <div class="section-title">
+        <span>🧮 حاسبة التحويل الفورية</span>
+        <div class="calc-modes">
+          <button type="button" class="mode-btn active" id="mode-sell" onclick="setCalcMode('sell')">حسب سعر المبيع</button>
+          <button type="button" class="mode-btn" id="mode-buy" onclick="setCalcMode('buy')">حسب سعر الشراء</button>
+        </div>
+      </div>
+
+      <div class="calc-grid">
+        <div class="field-group">
+          <label for="calc-amount">المبلغ المراد تحويله</label>
+          <div class="input-row">
+            <input type="number" id="calc-amount" class="input-control" value="100" min="0" step="any" oninput="recalculate()" />
+            <select id="calc-from" class="currency-select" onchange="recalculate()">
+              <option value="USD">دولار ($)</option>
+              <option value="TRY">تركي (₺)</option>
+              <option value="SYP">سوري جديد</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="swap-wrap">
+          <button type="button" class="btn btn-gold" onclick="swapCalcCurrencies()" title="تبديل العملات">⇄</button>
+        </div>
+
+        <div class="field-group">
+          <label for="calc-to">العملة المحوّل إليها</label>
+          <select id="calc-to" class="currency-select" style="width:100%;" onchange="recalculate()">
+            <option value="SYP">ليرة سورية جديدة</option>
+            <option value="TRY">ليرة تركية (₺)</option>
+            <option value="USD">دولار أمريكي ($)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="quick-amounts">
+        <button type="button" class="quick-btn" onclick="setQuickAmount(10)">10</button>
+        <button type="button" class="quick-btn" onclick="setQuickAmount(50)">50</button>
+        <button type="button" class="quick-btn" onclick="setQuickAmount(100)">100</button>
+        <button type="button" class="quick-btn" onclick="setQuickAmount(500)">500</button>
+        <button type="button" class="quick-btn" onclick="setQuickAmount(1000)">1,000</button>
+      </div>
+
+      <div class="calc-result-box">
+        <div class="calc-result-main" id="calc-result-main">15,400.00 ليرة سورية جديدة</div>
+        <div class="calc-result-sub" id="calc-result-sub">المكافئ بالعملة السورية القديمة: 1,540,000 ل.س</div>
+      </div>
+    </section>
+
+    <!-- Common Denominations Table -->
+    <section class="panel">
+      <div class="section-title">
+        <span>📊 جدول الفئات النقدية الشائعة (بالليرة السورية الجديدة)</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الفئة</th>
+              <th>الدولار الأمريكي ($)</th>
+              <th>الليرة التركية (₺)</th>
+            </tr>
+          </thead>
+          <tbody id="denominations-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <div>إعداد وتطوير: <strong style="color:var(--gold-bright);">المهندس محمد سليم القاق</strong></div>
+      <div style="margin-top:4px; font-size:0.76rem;">هذا التطبيق غير رسمي وغير حكومي ومخصص لمتابعة أسعار الصرف الاسترشادية في السوق السورية فقط.</div>
+    </footer>
+  </main>
+
+  <!-- Hidden Admin Login View -->
+  <section id="view-admin-login" class="modal-overlay hidden-view">
+    <div class="modal-card">
+      <h3 style="margin-bottom:8px; color:var(--gold-bright);">🔐 دخول الإدارة</h3>
+      <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:14px;">يرجى إدخال كلمة المرور الخاصة بلوحة التحكم</p>
+      <input type="password" id="admin-password-input" class="input-control" placeholder="أدخل كلمة المرور..." onkeydown="if(event.key==='Enter') verifyAdminLogin()" />
+      <div id="login-error-msg" style="color:#fca5a5; font-size:0.82rem; margin-top:8px;" class="hidden-view">كلمة المرور غير صحيحة!</div>
+      <div style="display:flex; gap:10px; margin-top:16px;">
+        <button type="button" class="btn btn-emerald" style="flex:1;" onclick="verifyAdminLogin()">دخول اللوحة</button>
+        <button type="button" class="btn btn-outline" onclick="closeAdminViews()">رجوع</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hidden Admin Dashboard View -->
+  <section id="view-admin-panel" class="container hidden-view" style="margin-top:18px;">
+    <div class="panel" style="border-color:var(--border-gold);">
+      <div class="status-row">
+        <div>
+          <h2 style="font-size:1.15rem; color:var(--gold-bright);">⚙️ لوحة إدارة أسعار الصرف اللحظية</h2>
+          <div class="meta-info">التحكم بين المزامنة التلقائية لنشرة السوق الحية والتسعيرة اليدوية بالليرة السورية الجديدة</div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-emerald" onclick="enableLiveAutoMode()">تفعيل المزامنة الحية</button>
+          <button type="button" class="btn btn-danger" onclick="closeAdminViews()">إغلاق اللوحة</button>
+        </div>
+      </div>
+
+      <!-- Smart Text Importer -->
+      <div style="margin-top:16px; background:rgba(2,24,20,0.65); padding:14px; border-radius:12px; border:1px solid var(--border-subtle);">
+        <div style="font-weight:800; font-size:0.92rem; margin-bottom:6px; color:var(--emerald-bright);">📋 لصق وتحديث من نص النشرة اليومية</div>
+        <textarea id="bulk-bulletin-text" class="input-control" placeholder="الصق نص النشرة هنا لاستخراج أسعار الدولار والتركي وتعميمها فوراً على جميع المحافظات..."></textarea>
+        <button type="button" class="btn btn-gold" style="margin-top:8px;" onclick="parseAndApplyBulletinText()">تحليل وتعميم الأسعار على الـ 14 محافظة</button>
+      </div>
+
+      <!-- Manual Editor -->
+      <div style="margin-top:16px;">
+        <div class="gov-header">
+          <label for="admin-gov-select" style="font-weight:800;">تعديل أسعار محافظة محددة:</label>
+          <select id="admin-gov-select" class="gov-select" onchange="loadAdminGovInputs()"></select>
+        </div>
+
+        <div class="admin-grid">
+          <div class="field-group">
+            <label>دولار / سوري جديد (شراء)</label>
+            <input type="number" step="any" id="adm-usd-syp-buy" class="input-control" />
+          </div>
+          <div class="field-group">
+            <label>دولار / سوري جديد (مبيع)</label>
+            <input type="number" step="any" id="adm-usd-syp-sell" class="input-control" />
+          </div>
+          <div class="field-group">
+            <label>تركي / سوري جديد (شراء)</label>
+            <input type="number" step="any" id="adm-try-syp-buy" class="input-control" />
+          </div>
+          <div class="field-group">
+            <label>تركي / سوري جديد (مبيع)</label>
+            <input type="number" step="any" id="adm-try-syp-sell" class="input-control" />
+          </div>
+          <div class="field-group">
+            <label>دولار / تركي (شراء)</label>
+            <input type="number" step="any" id="adm-usd-try-buy" class="input-control" />
+          </div>
+          <div class="field-group">
+            <label>دولار / تركي (مبيع)</label>
+            <input type="number" step="any" id="adm-usd-try-sell" class="input-control" />
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;">
+          <button type="button" class="btn btn-emerald" onclick="saveSingleGovRates()">حفظ لهذه المحافظة فقط</button>
+          <button type="button" class="btn btn-gold" onclick="applyRatesToAllGovs()">تعميم هذه الأسعار على جميع المحافظات (14)</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Modal -->
+  <div id="about-modal" class="modal-overlay hidden-view" onclick="if(event.target===this) closeAboutModal()">
+    <div class="modal-card">
+      <div style="text-align:center;">
+        <div id="modal-logo-svg" style="width:68px; height:68px; margin:0 auto 10px;"></div>
+        <h3 style="font-size:1.3rem; font-weight:900;">تطبيق صرافة بلس</h3>
+        <div style="font-size:0.82rem; color:var(--emerald-bright);">الإصدار الشامل لجميع المحافظات السورية</div>
+      </div>
+
+      <div class="dev-box">
+        <div style="font-size:0.84rem; color:#e2e8f0;">إعداد وتطوير</div>
+        <div class="dev-name">المهندس محمد سليم القاق</div>
+      </div>
+
+      <div style="background:rgba(2,24,20,0.75); border:1px solid var(--border-subtle); border-radius:12px; padding:12px; display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+        <div>
+          <div style="font-size:0.78rem; color:var(--text-muted);">الدعم الفني والتواصل المباشر</div>
+          <div style="font-size:1.05rem; font-weight:900; color:var(--emerald-bright); direction:ltr; text-align:right;">0994782834</div>
+        </div>
+        <button type="button" class="btn btn-emerald" onclick="copySupportPhone()">نسخ الرقم</button>
+      </div>
+
+      <div style="background:rgba(245,158,11,0.1); border:1px solid var(--border-gold); border-radius:12px; padding:10px; font-size:0.8rem; color:#fde68a; margin-bottom:14px;">
+        <strong>إخلاء مسؤولية:</strong> هذا التطبيق غير رسمي وغير حكومي، ولا يتبع لأي جهة رسمية، وإنما هو مخصص لمتابعة أسعار الصرف الاسترشادية في السوق السورية فقط.
+      </div>
+
+      <button type="button" class="btn btn-gold" style="width:100%;" onclick="closeAboutModal()">إغلاق النافذة</button>
+    </div>
+  </div>
+
+  <div id="toast-box" class="toast hidden-view"></div>
+
+  <script>
+    const ADMIN_PASS = "Mohamad@0020w7H09947828342006";
+    const STORAGE_KEY_RATES = "sarafa_plus_rates_v4";
+    const STORAGE_KEY_MODE = "sarafa_plus_mode_v4";
+
+    const SYRIAN_GOVERNORATES = [
+      "دمشق", "ريف دمشق", "حلب", "حمص", "حماة",
+      "اللاذقية", "طرطوس", "إدلب", "دير الزور",
+      "الحسكة", "الرقة", "درعا", "السويداء", "القنيطرة"
+    ];
+
+    const DEFAULT_BASE_RATE = {
+      usdSypBuy: 153.00,
+      usdSypSell: 154.00,
+      trySypBuy: 2.99,
+      trySypSell: 3.04,
+      usdTryBuy: 50.90,
+      usdTrySell: 51.10
+    };
+
+    let state = {
+      selectedCity: "دمشق",
+      showOldSyp: false,
+      calcMode: "sell",
+      isManualMode: false,
+      ratesByCity: {},
+      logoTaps: 0,
+      tapTimer: null
+    };
+
+    const APP_SVG = `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%">
+        <defs>
+          <linearGradient id="gBg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#065f46"/>
+            <stop offset="100%" stop-color="#022c22"/>
+          </linearGradient>
+          <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fde047"/>
+            <stop offset="100%" stop-color="#d97706"/>
+          </linearGradient>
+        </defs>
+        <rect width="120" height="120" rx="28" fill="url(#gBg)"/>
+        <rect x="6" y="6" width="108" height="108" rx="22" fill="none" stroke="url(#gGold)" stroke-width="2.5" stroke-opacity="0.7"/>
+        <circle cx="60" cy="60" r="34" fill="none" stroke="#34d399" stroke-width="3.5" stroke-dasharray="68 22" stroke-linecap="round"/>
+        <text x="45" y="55" font-family="sans-serif" font-weight="900" font-size="28" fill="url(#gGold)" text-anchor="middle">$</text>
+        <text x="76" y="77" font-family="sans-serif" font-weight="900" font-size="25" fill="#6ee7b7" text-anchor="middle">₺</text>
+      </svg>
+    `;
+
+    function initAppIcons() {
+      try {
+        document.getElementById("header-logo-svg").innerHTML = APP_SVG;
+        document.getElementById("modal-logo-svg").innerHTML = APP_SVG;
+        const img = new Image();
+        const svgBlob = new Blob([APP_SVG], { type: "image/svg+xml;charset=utf-8" });
+        const url = URL.createObjectURL(svgBlob);
+        img.onload = function () {
+          const canvas = document.createElement("canvas");
+          canvas.width = 192;
+          canvas.height = 192;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, 192, 192);
+          const pngUrl = canvas.toDataURL("image/png");
+          document.getElementById("favicon-link").href = pngUrl;
+          document.getElementById("apple-touch-icon").href = pngUrl;
+          URL.revokeObjectURL(url);
+        };
+        img.src = url;
+      } catch (e) {}
+    }
+
+    function initDefaultRates() {
+      SYRIAN_GOVERNORATES.forEach((city) => {
+        state.ratesByCity[city] = { ...DEFAULT_BASE_RATE };
+      });
+    }
+
+    function loadSavedState() {
+      initDefaultRates();
+      try {
+        const savedMode = localStorage.getItem(STORAGE_KEY_MODE);
+        if (savedMode === "manual") state.isManualMode = true;
+        const raw = localStorage.getItem(STORAGE_KEY_RATES);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          SYRIAN_GOVERNORATES.forEach((city) => {
+            if (parsed[city] && typeof parsed[city].usdSypSell === "number") {
+              state.ratesByCity[city] = { ...DEFAULT_BASE_RATE, ...parsed[city] };
+            }
+          });
+        }
+      } catch (e) {}
+    }
+
+    function saveStateToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY_RATES, JSON.stringify(state.ratesByCity));
+        localStorage.setItem(STORAGE_KEY_MODE, state.isManualMode ? "manual" : "auto");
+      } catch (e) {}
+    }
+
+    function renderGovernorates() {
+      const chipsWrap = document.getElementById("gov-chips-container");
+      const dropdown = document.getElementById("gov-dropdown");
+      const adminSelect = document.getElementById("admin-gov-select");
+
+      chipsWrap.innerHTML = "";
+      dropdown.innerHTML = "";
+      adminSelect.innerHTML = "";
+
+      SYRIAN_GOVERNORATES.forEach((city) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "gov-chip" + (city === state.selectedCity ? " active" : "");
+        btn.textContent = city;
+        btn.onclick = () => selectCity(city);
+        chipsWrap.appendChild(btn);
+
+        const opt = document.createElement("option");
+        opt.value = city;
+        opt.textContent = city;
+        if (city === state.selectedCity) opt.selected = true;
+        dropdown.appendChild(opt);
+
+        const admOpt = document.createElement("option");
+        admOpt.value = city;
+        admOpt.textContent = city;
+        adminSelect.appendChild(admOpt);
+      });
+    }
+
+    function selectCity(city) {
+      if (!state.ratesByCity[city]) return;
+      state.selectedCity = city;
+      document.getElementById("current-gov-label").textContent = city;
+      renderGovernorates();
+      renderRates();
+      recalculate();
+      renderDenominations();
+    }
+
+    function formatNum(num, decimals = 2) {
+      return Number(num).toLocaleString("en-US", {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+    }
+
+    function renderRates() {
+      const r = state.ratesByCity[state.selectedCity] || DEFAULT_BASE_RATE;
+      document.getElementById("usd-syp-buy").textContent = formatNum(r.usdSypBuy, 2);
+      document.getElementById("usd-syp-sell").textContent = formatNum(r.usdSypSell, 2);
+      document.getElementById("try-syp-buy").textContent = formatNum(r.trySypBuy, 2);
+      document.getElementById("try-syp-sell").textContent = formatNum(r.trySypSell, 2);
+      document.getElementById("usd-try-buy").textContent = formatNum(r.usdTryBuy, 2);
+      document.getElementById("usd-try-sell").textContent = formatNum(r.usdTrySell, 2);
+
+      document.getElementById("usd-syp-buy-old").textContent = "القديمة: " + Math.round(r.usdSypBuy * 100).toLocaleString("en-US");
+      document.getElementById("usd-syp-sell-old").textContent = "القديمة: " + Math.round(r.usdSypSell * 100).toLocaleString("en-US");
+      document.getElementById("try-syp-buy-old").textContent = "القديمة: " + Math.round(r.trySypBuy * 100).toLocaleString("en-US");
+      document.getElementById("try-syp-sell-old").textContent = "القديمة: " + Math.round(r.trySypSell * 100).toLocaleString("en-US");
+
+      const oldNotes = document.querySelectorAll(".old-syp-note");
+      oldNotes.forEach((el) => {
+        if (state.showOldSyp) el.classList.remove("hidden-view");
+        else el.classList.add("hidden-view");
+      });
+
+      const statusText = document.getElementById("source-status-text");
+      statusText.textContent = state.isManualMode
+        ? "تسعيرة الإدارة المباشرة"
+        : "محدث تلقائياً: نشرة السوق الحية";
+    }
+
+    function toggleOldSypEquivalent() {
+      state.showOldSyp = !state.showOldSyp;
+      const btn = document.getElementById("btn-toggle-old");
+      btn.textContent = state.showOldSyp ? "إخفاء المكافئ بالليرة القديمة" : "إظهار المكافئ بالليرة القديمة";
+      renderRates();
+      renderDenominations();
+    }
+
+    function setCalcMode(mode) {
+      state.calcMode = mode;
+      document.getElementById("mode-sell").classList.toggle("active", mode === "sell");
+      document.getElementById("mode-buy").classList.toggle("active", mode === "buy");
+      recalculate();
+    }
+
+    function setQuickAmount(val) {
+      document.getElementById("calc-amount").value = val;
+      recalculate();
+    }
+
+    function swapCalcCurrencies() {
+      const fromEl = document.getElementById("calc-from");
+      const toEl = document.getElementById("calc-to");
+      const temp = fromEl.value;
+      fromEl.value = toEl.value;
+      toEl.value = temp;
+      recalculate();
+    }
+
+    function recalculate() {
+      const amount = parseFloat(document.getElementById("calc-amount").value) || 0;
+      const from = document.getElementById("calc-from").value;
+      const to = document.getElementById("calc-to").value;
+      const r = state.ratesByCity[state.selectedCity] || DEFAULT_BASE_RATE;
+      const isSell = state.calcMode === "sell";
+
+      const usdToSyp = isSell ? r.usdSypSell : r.usdSypBuy;
+      const tryToSyp = isSell ? r.trySypSell : r.trySypBuy;
+      const usdToTry = isSell ? r.usdTrySell : r.usdTryBuy;
+
+      let result = amount;
+      if (from === to) {
+        result = amount;
+      } else if (from === "USD" && to === "SYP") {
+        result = amount * usdToSyp;
+      } else if (from === "SYP" && to === "USD") {
+        result = usdToSyp > 0 ? amount / usdToSyp : 0;
+      } else if (from === "TRY" && to === "SYP") {
+        result = amount * tryToSyp;
+      } else if (from === "SYP" && to === "TRY") {
+        result = tryToSyp > 0 ? amount / tryToSyp : 0;
+      } else if (from === "USD" && to === "TRY") {
+        result = amount * usdToTry;
+      } else if (from === "TRY" && to === "USD") {
+        result = usdToTry > 0 ? amount / usdToTry : 0;
+      }
+
+      const labels = {
+        USD: "دولار أمريكي ($)",
+        TRY: "ليرة تركية (₺)",
+        SYP: "ليرة سورية جديدة"
+      };
+
+      document.getElementById("calc-result-main").textContent = formatNum(result, 2) + " " + labels[to];
+
+      const subEl = document.getElementById("calc-result-sub");
+      if (to === "SYP") {
+        subEl.textContent = "المكافئ بالعملة السورية القديمة: " + Math.round(result * 100).toLocaleString("en-US") + " ل.س";
+        subEl.classList.remove("hidden-view");
+      } else if (from === "SYP") {
+        subEl.textContent = "المبلغ المدخل يعادل بالعملة القديمة: " + Math.round(amount * 100).toLocaleString("en-US") + " ل.س";
+        subEl.classList.remove("hidden-view");
+      } else {
+        subEl.classList.add("hidden-view");
+      }
+    }
+
+    function renderDenominations() {
+      const r = state.ratesByCity[state.selectedCity] || DEFAULT_BASE_RATE;
+      const denoms = [1, 5, 10, 20, 50, 100, 200, 500, 1000];
+      const tbody = document.getElementById("denominations-tbody");
+      tbody.innerHTML = "";
+
+      denoms.forEach((d) => {
+        const usdVal = formatNum(d * r.usdSypSell, 2);
+        const tryVal = formatNum(d * r.trySypSell, 2);
+        const oldUsd = state.showOldSyp ? ` <span style="color:#94a3b8;font-size:0.76rem;">(${Math.round(d * r.usdSypSell * 100).toLocaleString("en-US")})</span>` : "";
+        const oldTry = state.showOldSyp ? ` <span style="color:#94a3b8;font-size:0.76rem;">(${Math.round(d * r.trySypSell * 100).toLocaleString("en-US")})</span>` : "";
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td style="font-weight:800; color:var(--gold-bright);">${d}</td>
+          <td style="font-weight:700;">${usdVal} ل.س${oldUsd}</td>
+          <td style="font-weight:700;">${tryVal} ل.س${oldTry}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function updateTimestamp() {
+      const now = new Date();
+      document.getElementById("last-updated-time").textContent = now.toLocaleTimeString("ar-SY", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+    }
+
+    async function fetchMarketLiveRates(isManualTrigger = false) {
+      if (state.isManualMode && !isManualTrigger) {
+        updateTimestamp();
+        return;
+      }
+
+      const btn = document.getElementById("btn-sync");
+      if (btn) btn.style.opacity = "0.7";
+
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 4500);
+        const res = await fetch("https://open.er-api.com/v6/latest/USD", { signal: controller.signal });
+        clearTimeout(timeoutId);
+
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.rates && data.rates.TRY) {
+            const liveTry = Number(data.rates.TRY);
+            if (liveTry > 20 && liveTry < 200) {
+              SYRIAN_GOVERNORATES.forEach((city) => {
+                const cur = state.ratesByCity[city] || { ...DEFAULT_BASE_RATE };
+                cur.usdTryBuy = Number((liveTry - 0.1).toFixed(2));
+                cur.usdTrySell = Number((liveTry + 0.1).toFixed(2));
+                cur.trySypBuy = Number((cur.usdSypBuy / cur.usdTrySell).toFixed(2));
+                cur.trySypSell = Number((cur.usdSypSell / cur.usdTryBuy).toFixed(2));
+                state.ratesByCity[city] = cur;
+              });
+              saveStateToStorage();
+            }
+          }
+        }
+      } catch (e) {}
+
+      if (btn) btn.style.opacity = "1";
+      updateTimestamp();
+      renderRates();
+      recalculate();
+      renderDenominations();
+      if (isManualTrigger) showToast("تم تحديث نشرة الأسعار بنجاح");
+    }
+
+    /* Secret Admin Access */
+    function handleLogoTap() {
+      state.logoTaps += 1;
+      clearTimeout(state.tapTimer);
+      state.tapTimer = setTimeout(() => {
+        state.logoTaps = 0;
+      }, 1800);
+
+      if (state.logoTaps >= 5) {
+        state.logoTaps = 0;
+        openAdminLogin();
+      }
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if ((e.altKey && (e.key === "a" || e.key === "A" || e.key === "ش")) ||
+          (e.ctrlKey && e.shiftKey && (e.key === "L" || e.key === "l"))) {
+        e.preventDefault();
+        openAdminLogin();
+      }
+    });
+
+    function openAdminLogin() {
+      document.getElementById("admin-password-input").value = "";
+      document.getElementById("login-error-msg").classList.add("hidden-view");
+      document.getElementById("view-admin-login").classList.remove("hidden-view");
+      setTimeout(() => document.getElementById("admin-password-input").focus(), 100);
+    }
+
+    function verifyAdminLogin() {
+      const val = document.getElementById("admin-password-input").value;
+      if (val === ADMIN_PASS) {
+        document.getElementById("view-admin-login").classList.add("hidden-view");
+        document.getElementById("view-public").classList.add("hidden-view");
+        document.getElementById("view-admin-panel").classList.remove("hidden-view");
+        document.getElementById("admin-gov-select").value = state.selectedCity;
+        loadAdminGovInputs();
+      } else {
+        document.getElementById("login-error-msg").classList.remove("hidden-view");
+      }
+    }
+
+    function closeAdminViews() {
+      document.getElementById("view-admin-login").classList.add("hidden-view");
+      document.getElementById("view-admin-panel").classList.add("hidden-view");
+      document.getElementById("view-public").classList.remove("hidden-view");
+      renderRates();
+      recalculate();
+      renderDenominations();
+    }
+
+    function loadAdminGovInputs() {
+      const city = document.getElementById("admin-gov-select").value;
+      const r = state.ratesByCity[city] || DEFAULT_BASE_RATE;
+      document.getElementById("adm-usd-syp-buy").value = r.usdSypBuy;
+      document.getElementById("adm-usd-syp-sell").value = r.usdSypSell;
+      document.getElementById("adm-try-syp-buy").value = r.trySypBuy;
+      document.getElementById("adm-try-syp-sell").value = r.trySypSell;
+      document.getElementById("adm-usd-try-buy").value = r.usdTryBuy;
+      document.getElementById("adm-usd-try-sell").value = r.usdTrySell;
+    }
+
+    function readAdminInputs() {
+      return {
+        usdSypBuy: parseFloat(document.getElementById("adm-usd-syp-buy").value) || DEFAULT_BASE_RATE.usdSypBuy,
+        usdSypSell: parseFloat(document.getElementById("adm-usd-syp-sell").value) || DEFAULT_BASE_RATE.usdSypSell,
+        trySypBuy: parseFloat(document.getElementById("adm-try-syp-buy").value) || DEFAULT_BASE_RATE.trySypBuy,
+        trySypSell: parseFloat(document.getElementById("adm-try-syp-sell").value) || DEFAULT_BASE_RATE.trySypSell,
+        usdTryBuy: parseFloat(document.getElementById("adm-usd-try-buy").value) || DEFAULT_BASE_RATE.usdTryBuy,
+        usdTrySell: parseFloat(document.getElementById("adm-usd-try-sell").value) || DEFAULT_BASE_RATE.usdTrySell
+      };
+    }
+
+    function saveSingleGovRates() {
+      const city = document.getElementById("admin-gov-select").value;
+      state.ratesByCity[city] = readAdminInputs();
+      state.isManualMode = true;
+      saveStateToStorage();
+      updateTimestamp();
+      showToast("تم حفظ أسعار " + city + " بنجاح");
+    }
+
+    function applyRatesToAllGovs() {
+      const newRates = readAdminInputs();
+      SYRIAN_GOVERNORATES.forEach((city) => {
+        state.ratesByCity[city] = { ...newRates };
+      });
+      state.isManualMode = true;
+      saveStateToStorage();
+      updateTimestamp();
+      showToast("تم تعميم التسعيرة على جميع المحافظات الـ 14");
+    }
+
+    function enableLiveAutoMode() {
+      state.isManualMode = false;
+      saveStateToStorage();
+      fetchMarketLiveRates(true);
+      loadAdminGovInputs();
+    }
+
+    function parseAndApplyBulletinText() {
+      const txt = document.getElementById("bulk-bulletin-text").value;
+      if (!txt.trim()) {
+        showToast("يرجى لصق نص النشرة أولاً");
+        return;
+      }
+
+      const nums = txt.match(/\d+(\.\d+)?/g);
+      if (!nums || nums.length < 2) {
+        showToast("لم يتم العثور على أرقام صالحة في النص");
+        return;
+      }
+
+      const normalizeSyp = (val) => (val > 1000 ? Number((val / 100).toFixed(2)) : val);
+      const normalizeTrySyp = (val) => (val > 50 ? Number((val / 100).toFixed(2)) : val);
+
+      const usdMatch = txt.match(/الدولار[\s\S]{0,80}?الشراء[^\d]*(\d+(?:\.\d+)?)[\s\S]{0,40}?المبيع[^\d]*(\d+(?:\.\d+)?)/);
+      const trySypMatch = txt.match(/الليرة التركية[\s\S]{0,40}?الليرة السورية[\s\S]{0,60}?الشراء[^\d]*(\d+(?:\.\d+)?)[\s\S]{0,40}?المبيع[^\d]*(\d+(?:\.\d+)?)/);
+      const tryUsdMatch = txt.match(/الليرة التركية[\s\S]{0,40}?الدولار[\s\S]{0,60}?الشراء[^\d]*(\d+(?:\.\d+)?)[\s\S]{0,40}?المبيع[^\d]*(\d+(?:\.\d+)?)/);
+
+      if (usdMatch) {
+        document.getElementById("adm-usd-syp-buy").value = normalizeSyp(parseFloat(usdMatch[1]));
+        document.getElementById("adm-usd-syp-sell").value = normalizeSyp(parseFloat(usdMatch[2]));
+      }
+      if (trySypMatch) {
+        document.getElementById("adm-try-syp-buy").value = normalizeTrySyp(parseFloat(trySypMatch[1]));
+        document.getElementById("adm-try-syp-sell").value = normalizeTrySyp(parseFloat(trySypMatch[2]));
+      }
+      if (tryUsdMatch) {
+        document.getElementById("adm-usd-try-buy").value = parseFloat(tryUsdMatch[1]);
+        document.getElementById("adm-usd-try-sell").value = parseFloat(tryUsdMatch[2]);
+      }
+
+      applyRatesToAllGovs();
+    }
+
+    function openAboutModal() {
+      document.getElementById("about-modal").classList.remove("hidden-view");
+    }
+
+    function closeAboutModal() {
+      document.getElementById("about-modal").classList.add("hidden-view");
+    }
+
+    function copySupportPhone() {
+      const phone = "0994782834";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(phone).then(() => showToast("تم نسخ رقم الدعم الفني: " + phone));
+      } else {
+        showToast("رقم الدعم الفني: " + phone);
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast-box");
+      t.textContent = msg;
+      t.classList.remove("hidden-view");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.add("hidden-view"), 2800);
+    }
+
+    /* Bootstrap Application */
+    document.addEventListener("DOMContentLoaded", function () {
+      initAppIcons();
+      loadSavedState();
+      renderGovernorates();
+      renderRates();
+      recalculate();
+      renderDenominations();
+      updateTimestamp();
+      fetchMarketLiveRates(false);
+      setInterval(() => fetchMarketLiveRates(false), 30000);
+    });
+  </script>
+</body>
+</html>

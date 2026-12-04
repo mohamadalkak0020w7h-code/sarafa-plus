@@ -1,0 +1,14 @@
+{
+  "name": "sarafa-plus",
+  "version": "1.0.0",
+  "description": "تطبيق صرافة بلس - إعداد وتطوير المهندس محمد سليم القاق",
+  "main": "www/index.html",
+  "scripts": {
+    "build": "echo 'Ready'"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/core": "^6.0.0"
+  }
+}
